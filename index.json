@@ -1,0 +1,12 @@
+{
+  "extensions": [
+    {
+      "id": "snippets",
+      "name": "Snippets",
+      "version": "1.0.0",
+      "type": "snippets",
+      "description": "55 languages ke code snippets",
+      "path": "snippets"
+    }
+  ]
+}
