@@ -1,0 +1,229 @@
+{
+  "id": "snippets",
+  "name": "Snippets",
+  "version": "1.0.0",
+  "type": "snippets",
+  "description": "55 languages ke code snippets",
+  "files": [
+    {
+      "path": "snippets/abc.snippets",
+      "language": "plain"
+    },
+    {
+      "path": "snippets/actionscript.snippets",
+      "language": "plain"
+    },
+    {
+      "path": "snippets/c_cpp.snippets",
+      "language": "plain"
+    },
+    {
+      "path": "snippets/clojure.snippets",
+      "language": "plain"
+    },
+    {
+      "path": "snippets/coffee.snippets",
+      "language": "plain"
+    },
+    {
+      "path": "snippets/csound_document.snippets",
+      "language": "plain"
+    },
+    {
+      "path": "snippets/csound_orchestra.snippets",
+      "language": "plain"
+    },
+    {
+      "path": "snippets/css.snippets",
+      "language": "css"
+    },
+    {
+      "path": "snippets/dart.snippets",
+      "language": "plain"
+    },
+    {
+      "path": "snippets/diff.snippets",
+      "language": "plain"
+    },
+    {
+      "path": "snippets/django.snippets",
+      "language": "plain"
+    },
+    {
+      "path": "snippets/drools.snippets",
+      "language": "plain"
+    },
+    {
+      "path": "snippets/edifact.snippets",
+      "language": "plain"
+    },
+    {
+      "path": "snippets/erlang.snippets",
+      "language": "plain"
+    },
+    {
+      "path": "snippets/fsl.snippets",
+      "language": "plain"
+    },
+    {
+      "path": "snippets/gobstones.snippets",
+      "language": "plain"
+    },
+    {
+      "path": "snippets/golang.snippets",
+      "language": "plain"
+    },
+    {
+      "path": "snippets/graphqlschema.snippets",
+      "language": "plain"
+    },
+    {
+      "path": "snippets/haml.snippets",
+      "language": "plain"
+    },
+    {
+      "path": "snippets/haskell.snippets",
+      "language": "plain"
+    },
+    {
+      "path": "snippets/html.snippets",
+      "language": "html"
+    },
+    {
+      "path": "snippets/java.snippets",
+      "language": "java"
+    },
+    {
+      "path": "snippets/javascript.snippets",
+      "language": "javascript"
+    },
+    {
+      "path": "snippets/jsp.snippets",
+      "language": "plain"
+    },
+    {
+      "path": "snippets/jsx.snippets",
+      "language": "javascript"
+    },
+    {
+      "path": "snippets/kotlin.snippets",
+      "language": "kotlin"
+    },
+    {
+      "path": "snippets/liquid.snippets",
+      "language": "plain"
+    },
+    {
+      "path": "snippets/lsl.snippets",
+      "language": "plain"
+    },
+    {
+      "path": "snippets/lua.snippets",
+      "language": "plain"
+    },
+    {
+      "path": "snippets/makefile.snippets",
+      "language": "plain"
+    },
+    {
+      "path": "snippets/markdown.snippets",
+      "language": "markdown"
+    },
+    {
+      "path": "snippets/maze.snippets",
+      "language": "plain"
+    },
+    {
+      "path": "snippets/perl.snippets",
+      "language": "plain"
+    },
+    {
+      "path": "snippets/php.snippets",
+      "language": "plain"
+    },
+    {
+      "path": "snippets/php_laravel_blade.snippets",
+      "language": "plain"
+    },
+    {
+      "path": "snippets/python.snippets",
+      "language": "python"
+    },
+    {
+      "path": "snippets/r.snippets",
+      "language": "plain"
+    },
+    {
+      "path": "snippets/razor.snippets",
+      "language": "plain"
+    },
+    {
+      "path": "snippets/robot.snippets",
+      "language": "plain"
+    },
+    {
+      "path": "snippets/rst.snippets",
+      "language": "plain"
+    },
+    {
+      "path": "snippets/ruby.snippets",
+      "language": "plain"
+    },
+    {
+      "path": "snippets/rust.snippets",
+      "language": "plain"
+    },
+    {
+      "path": "snippets/sh.snippets",
+      "language": "shell"
+    },
+    {
+      "path": "snippets/snippets.snippets",
+      "language": "plain"
+    },
+    {
+      "path": "snippets/sql.snippets",
+      "language": "sql"
+    },
+    {
+      "path": "snippets/sqlserver.snippets",
+      "language": "sql"
+    },
+    {
+      "path": "snippets/swift.snippets",
+      "language": "plain"
+    },
+    {
+      "path": "snippets/tcl.snippets",
+      "language": "plain"
+    },
+    {
+      "path": "snippets/tex.snippets",
+      "language": "plain"
+    },
+    {
+      "path": "snippets/textile.snippets",
+      "language": "plain"
+    },
+    {
+      "path": "snippets/tsx.snippets",
+      "language": "typescript"
+    },
+    {
+      "path": "snippets/twig.snippets",
+      "language": "plain"
+    },
+    {
+      "path": "snippets/typescript.snippets",
+      "language": "typescript"
+    },
+    {
+      "path": "snippets/velocity.snippets",
+      "language": "plain"
+    },
+    {
+      "path": "snippets/wollok.snippets",
+      "language": "plain"
+    }
+  ]
+}
