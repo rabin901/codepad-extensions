@@ -7,6 +7,14 @@
       "type": "snippets",
       "description": "55 languages ke code snippets",
       "path": "snippets"
+    },
+    {
+      "id": "typescript-language-server",
+      "name": "JavaScript / TypeScript (LSP)",
+      "version": "1.0.0",
+      "type": "lsp",
+      "description": "typescript-language-server: JS/TS ke errors aur warnings (Ubuntu me chalta hai)",
+      "path": "typescript-language-server"
     }
   ]
 }
