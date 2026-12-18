@@ -25,12 +25,11 @@
     "tsx": "typescriptreact"
   },
   "install": [
-    "apt-get update -y && DEBIAN_FRONTEND=noninteractive apt-get install -y nodejs npm",
-    "mkdir -p /root/.npm/_cacache/tmp /root/tmp && npm config set registry https://registry.npmjs.org/ && npm config set fetch-retries 5 && npm config set fetch-timeout 120000 && (npm install -g typescript typescript-language-server@^4 --prefer-online --no-audit --no-fund || (rm -rf /root/.npm/_cacache/tmp && mkdir -p /root/.npm/_cacache/tmp && npm cache clean --force && npm install -g typescript typescript-language-server@^4 --prefer-online --no-audit --no-fund))"
+    "apt-get install -y nodejs npm",
+    "npm cache clean --force >/dev/null 2>&1; for i in 1 2 3; do UV_THREADPOOL_SIZE=1 npm install -g --no-audit --no-fund --maxsockets=1 typescript typescript-language-server@^4 && exit 0; echo \"npm retry $i\"; sleep 2; done; exit 1"
   ],
   "run": [
     "typescript-language-server",
     "--stdio"
   ]
 }
-
