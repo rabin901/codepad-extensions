@@ -1,9 +1,9 @@
 {
   "id": "typescript-language-server",
   "name": "JavaScript / TypeScript (LSP)",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "lsp",
-  "description": "typescript-language-server: JS/TS ke errors aur warnings (Ubuntu me chalta hai)",
+  "description": "typescript-language-server: JS/TS ke errors aur warnings (Ubuntu me chalta hai). /root/projects me tsconfig.json banata hai (checkJs on).",
   "extensions": [
     "js",
     "mjs",
@@ -26,10 +26,12 @@
   },
   "install": [
     "apt-get install -y nodejs npm",
-    "npm cache clean --force >/dev/null 2>&1; for i in 1 2 3; do UV_THREADPOOL_SIZE=1 npm install -g --no-audit --no-fund --maxsockets=1 typescript typescript-language-server@^4 && exit 0; echo \"npm retry $i\"; sleep 2; done; exit 1"
+    "npm cache clean --force >/dev/null 2>&1; for i in 1 2 3; do UV_THREADPOOL_SIZE=1 npm install -g --no-audit --no-fund --maxsockets=1 typescript typescript-language-server@^4 @types/node && exit 0; echo \"npm retry $i\"; sleep 2; done; exit 1",
+    "if [ ! -f /root/projects/tsconfig.json ] && [ ! -f /root/projects/jsconfig.json ]; then mkdir -p /root/projects; G=$(npm root -g); printf '%s\\n' '{\"compilerOptions\":{\"allowJs\":true,\"checkJs\":true,\"noEmit\":true,\"target\":\"ES2022\",\"module\":\"ESNext\",\"moduleResolution\":\"Bundler\",\"jsx\":\"preserve\",\"skipLibCheck\":true,\"typeRoots\":[\"'\"$G\"'/@types\",\"./node_modules/@types\"]},\"exclude\":[\"node_modules\"]}' > /root/projects/tsconfig.json; fi; exit 0"
   ],
   "run": [
     "typescript-language-server",
     "--stdio"
   ]
 }
+
