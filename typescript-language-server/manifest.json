@@ -1,9 +1,9 @@
 {
   "id": "typescript-language-server",
   "name": "JavaScript / TypeScript (LSP)",
-  "version": "1.1.0",
+  "version": "1.0.1",
   "type": "lsp",
-  "description": "typescript-language-server: JS/TS ke errors aur warnings (Ubuntu me chalta hai). /root/projects me tsconfig.json banata hai (checkJs on).",
+  "description": "JavaScript / TypeScript LSP with pinned TypeScript 5.9.3, automatic npm cache repair and verified tsserver path.",
   "extensions": [
     "js",
     "mjs",
@@ -25,13 +25,10 @@
     "tsx": "typescriptreact"
   },
   "install": [
-    "apt-get install -y nodejs npm",
-    "npm cache clean --force >/dev/null 2>&1; for i in 1 2 3; do UV_THREADPOOL_SIZE=1 npm install -g --no-audit --no-fund --maxsockets=1 typescript typescript-language-server@^4 @types/node && exit 0; echo \"npm retry $i\"; sleep 2; done; exit 1",
-    "if [ ! -f /root/projects/tsconfig.json ] && [ ! -f /root/projects/jsconfig.json ]; then mkdir -p /root/projects; G=$(npm root -g); printf '%s\\n' '{\"compilerOptions\":{\"allowJs\":true,\"checkJs\":true,\"noEmit\":true,\"target\":\"ES2022\",\"module\":\"ESNext\",\"moduleResolution\":\"Bundler\",\"jsx\":\"preserve\",\"skipLibCheck\":true,\"typeRoots\":[\"'\"$G\"'/@types\",\"./node_modules/@types\"]},\"exclude\":[\"node_modules\"]}' > /root/projects/tsconfig.json; fi; exit 0"
+    "set -eu\nexport HOME=/root\nexport TMPDIR=/tmp\nmkdir -p /root/.npm/_cacache/tmp /tmp\nif ! command -v node >/dev/null 2>&1 || ! command -v npm >/dev/null 2>&1; then\n  apt-get update -y\n  apt-get install -y nodejs npm\nfi\nnpm config set registry https://registry.npmjs.org/\nnpm config set fetch-retries 5\nnpm config set fetch-timeout 120000\nif ! npm install -g typescript@5.9.3 typescript-language-server@4.4.1 --prefer-online --no-audit --no-fund; then\n  rm -rf /root/.npm/_cacache/tmp\n  mkdir -p /root/.npm/_cacache/tmp\n  npm cache clean --force || true\n  npm install -g typescript@5.9.3 typescript-language-server@4.4.1 --prefer-online --no-audit --no-fund\nfi\nROOT=\"$(npm root -g)\"\ntest -s \"$ROOT/typescript/lib/tsserver.js\"\nVERSION=\"$(node -p \"require('$ROOT/typescript').version\")\"\ntest \"$VERSION\" = \"5.9.3\"\ncommand -v typescript-language-server >/dev/null\necho \"TypeScript $VERSION and TypeScript Language Server verified\""
   ],
   "run": [
     "typescript-language-server",
     "--stdio"
   ]
 }
-
