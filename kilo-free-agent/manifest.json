@@ -3,9 +3,9 @@
   "name": "Kilo.ai - Free Agent",
   "version": "1.0.0",
   "type": "agent",
-  "description": "Installs the official Kilo CLI inside CodePad Ubuntu/PRoot and adds Kilo.ai - Free Agent to the Agent chat list. Connect providers with /connect in the Kilo terminal.",
+  "description": "Installs or repairs the official Kilo CLI inside CodePad Ubuntu/PRoot and adds Kilo.ai - Free Agent to the Agent chat list. Connect providers with /connect in the Kilo terminal.",
   "install": [
-    "set -eu; export HOME=/root; export TMPDIR=/tmp; mkdir -p /root/.npm/_cacache/tmp /tmp; if ! command -v node >/dev/null 2>&1 || ! command -v npm >/dev/null 2>&1; then apt-get update -y; apt-get install -y nodejs npm; fi; node --version; npm --version; npm config set registry https://registry.npmjs.org/; npm config set fetch-retries 5; npm config set fetch-timeout 180000; if ! npm install -g @kilocode/cli --no-audit --no-fund; then rm -rf /root/.npm/_cacache/tmp; mkdir -p /root/.npm/_cacache/tmp; npm cache clean --force || true; npm install -g @kilocode/cli --no-audit --no-fund; fi; command -v kilo; kilo --version"
+    "set -eu\nexport HOME=/root\nexport TMPDIR=/tmp\nmkdir -p \"$HOME/.npm/_cacache/tmp\" \"$TMPDIR\"\nif ! command -v node >/dev/null 2>&1 || ! command -v npm >/dev/null 2>&1; then\n  apt-get update -y\n  apt-get install -y nodejs npm\nfi\nnode --version\nnpm --version\nnpm config set registry https://registry.npmjs.org/\nnpm config set fetch-retries 5\nnpm config set fetch-timeout 180000\nGLOBAL_ROOT=\"$(npm root -g)\"\nSCOPE_DIR=\"$GLOBAL_ROOT/@kilocode\"\nmkdir -p \"$SCOPE_DIR\"\n# Remove only the Kilo CLI package and npm's stale staging directories.\nnpm uninstall -g @kilocode/cli >/dev/null 2>&1 || true\nrm -rf \"$SCOPE_DIR/cli\" \"$SCOPE_DIR\"/.cli-*\n# Retry once after cleaning npm's temporary cache if npm still fails.\nif ! npm install -g @kilocode/cli@latest --no-audit --no-fund --prefer-online; then\n  rm -rf \"$SCOPE_DIR/cli\" \"$SCOPE_DIR\"/.cli-* \"$HOME/.npm/_cacache/tmp\"\n  mkdir -p \"$HOME/.npm/_cacache/tmp\"\n  npm cache clean --force || true\n  npm install -g @kilocode/cli@latest --no-audit --no-fund --prefer-online\nfi\ncommand -v kilo\nkilo --version"
   ],
   "connect": {
     "command": "kilo",
