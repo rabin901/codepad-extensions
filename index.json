@@ -13,18 +13,17 @@
       "name": "JavaScript / TypeScript (LSP)",
       "version": "1.0.1",
       "type": "lsp",
-      "description": "typescript-language-server: JS/TS ke errors aur warnings (Ubuntu me chalta hai)",
+      "description": "JavaScript / TypeScript LSP with pinned TypeScript 5.9.3 and verified tsserver path.",
       "path": "typescript-language-server",
-      "recommendFor": [
-        "js",
-        "mjs",
-        "cjs",
-        "jsx",
-        "ts",
-        "mts",
-        "cts",
-        "tsx"
-      ]
+      "recommendFor": ["js", "mjs", "cjs", "jsx", "ts", "mts", "cts", "tsx"]
+    },
+    {
+      "id": "kilo-free-agent",
+      "name": "Kilo.ai - Free Agent",
+      "version": "1.0.0",
+      "type": "agent",
+      "description": "Install Kilo CLI in Ubuntu/PRoot and chat with Kilo from CodePad Free Agent.",
+      "path": "kilo-free-agent"
     }
   ]
 }
