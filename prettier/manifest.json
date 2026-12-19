@@ -1,0 +1,82 @@
+{
+  "id": "prettier",
+  "name": "Prettier",
+  "version": "1.0.0",
+  "type": "formatter",
+  "description": "Prettier formatter for HTML, CSS, SCSS, Less, JavaScript, TypeScript, JSX, TSX, Vue, Handlebars, JSON, Markdown and YAML.",
+  "extensions": [
+    "html",
+    "htm",
+    "css",
+    "scss",
+    "less",
+    "js",
+    "cjs",
+    "es",
+    "mjs",
+    "jsx",
+    "ts",
+    "tsx",
+    "mts",
+    "cts",
+    "vue",
+    "hbs",
+    "handlebars",
+    "json",
+    "md",
+    "yaml",
+    "yml"
+  ],
+  "languageIds": {
+    "html": "html",
+    "htm": "html",
+    "css": "css",
+    "scss": "scss",
+    "less": "less",
+    "js": "javascript",
+    "cjs": "javascript",
+    "es": "javascript",
+    "mjs": "javascript",
+    "jsx": "javascriptreact",
+    "ts": "typescript",
+    "tsx": "typescriptreact",
+    "mts": "typescript",
+    "cts": "typescript",
+    "vue": "vue",
+    "hbs": "handlebars",
+    "handlebars": "handlebars",
+    "json": "json",
+    "md": "markdown",
+    "yaml": "yaml",
+    "yml": "yaml"
+  },
+  "install": [
+    "sh extensions/prettier/setup.sh"
+  ],
+  "format": {
+    "command": "prettier --write",
+    "workingDirectory": "selectedProject"
+  },
+  "files": [
+    {
+      "path": "setup.sh",
+      "language": "shell"
+    },
+    {
+      "path": "format.sh",
+      "language": "shell"
+    },
+    {
+      "path": "README.md",
+      "language": "markdown"
+    },
+    {
+      "path": ".prettierrc.json",
+      "language": "json"
+    },
+    {
+      "path": ".prettierignore",
+      "language": "plain"
+    }
+  ]
+}
