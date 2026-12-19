@@ -33,6 +33,37 @@
       "type": "agent",
       "description": "Kilo CLI powered Free Agent chat for CodePad.",
       "path": "free-agent"
+    },
+    {
+      "id": "prettier",
+      "name": "Prettier",
+      "version": "1.0.0",
+      "type": "formatter",
+      "description": "Format HTML, CSS, SCSS, Less, JavaScript, TypeScript, JSX, TSX, Vue, Handlebars, JSON, Markdown and YAML.",
+      "path": "prettier",
+      "recommendFor": [
+        "html",
+        "htm",
+        "css",
+        "scss",
+        "less",
+        "js",
+        "cjs",
+        "es",
+        "mjs",
+        "jsx",
+        "ts",
+        "tsx",
+        "mts",
+        "cts",
+        "vue",
+        "hbs",
+        "handlebars",
+        "json",
+        "md",
+        "yaml",
+        "yml"
+      ]
     }
   ]
 }
