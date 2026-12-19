@@ -1,0 +1,19 @@
+{
+  "id": "kilo-free-agent",
+  "name": "Kilo.ai - Free Agent",
+  "version": "1.0.0",
+  "type": "agent",
+  "description": "Installs the official Kilo CLI inside CodePad Ubuntu/PRoot and adds Kilo.ai - Free Agent to the Agent chat list. Connect providers with /connect in the Kilo terminal.",
+  "install": [
+    "set -eu; export HOME=/root; export TMPDIR=/tmp; mkdir -p /root/.npm/_cacache/tmp /tmp; if ! command -v node >/dev/null 2>&1 || ! command -v npm >/dev/null 2>&1; then apt-get update -y; apt-get install -y nodejs npm; fi; node --version; npm --version; npm config set registry https://registry.npmjs.org/; npm config set fetch-retries 5; npm config set fetch-timeout 180000; if ! npm install -g @kilocode/cli --no-audit --no-fund; then rm -rf /root/.npm/_cacache/tmp; mkdir -p /root/.npm/_cacache/tmp; npm cache clean --force || true; npm install -g @kilocode/cli --no-audit --no-fund; fi; command -v kilo; kilo --version"
+  ],
+  "connect": {
+    "command": "kilo",
+    "instructions": "Open Kilo in the Agent Terminal and enter /connect to sign in or add a model provider. Then return to the CodePad Agent tab and choose Kilo.ai - Free Agent."
+  },
+  "chat": {
+    "command": "kilo run",
+    "workingDirectory": "selectedProject",
+    "transport": "terminal-command"
+  }
+}
