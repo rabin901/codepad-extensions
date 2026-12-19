@@ -1,7 +1,7 @@
 {
   "id": "prettier",
   "name": "Prettier",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "formatter",
   "description": "Prettier formatter for HTML, CSS, SCSS, Less, JavaScript, TypeScript, JSX, TSX, Vue, Handlebars, JSON, Markdown and YAML.",
   "extensions": [
@@ -51,7 +51,11 @@
     "yml": "yaml"
   },
   "install": [
-    "sh extensions/prettier/setup.sh"
+    "set -eu",
+    "if ! command -v node >/dev/null 2>&1 || ! command -v npm >/dev/null 2>&1; then apt-get update -y && apt-get install -y nodejs npm; fi",
+    "npm config set registry https://registry.npmjs.org/",
+    "npm install -g prettier@3 --no-audit --no-fund",
+    "prettier --version"
   ],
   "format": {
     "command": "prettier --write",
@@ -69,14 +73,6 @@
     {
       "path": "README.md",
       "language": "markdown"
-    },
-    {
-      "path": ".prettierrc.json",
-      "language": "json"
-    },
-    {
-      "path": ".prettierignore",
-      "language": "plain"
     }
   ]
 }
