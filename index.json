@@ -15,15 +15,24 @@
       "type": "lsp",
       "description": "JavaScript / TypeScript LSP with pinned TypeScript 5.9.3 and verified tsserver path.",
       "path": "typescript-language-server",
-      "recommendFor": ["js", "mjs", "cjs", "jsx", "ts", "mts", "cts", "tsx"]
+      "recommendFor": [
+        "js",
+        "mjs",
+        "cjs",
+        "jsx",
+        "ts",
+        "mts",
+        "cts",
+        "tsx"
+      ]
     },
     {
-      "id": "kilo-free-agent",
-      "name": "Kilo.ai - Free Agent",
-      "version": "1.0.0",
+      "id": "free-agent",
+      "name": "Free Agent",
+      "version": "1.0.2",
       "type": "agent",
-      "description": "Install Kilo CLI in Ubuntu/PRoot and chat with Kilo from CodePad Free Agent.",
-      "path": "kilo-free-agent"
+      "description": "Kilo CLI powered Free Agent chat for CodePad.",
+      "path": "free-agent"
     }
   ]
 }
