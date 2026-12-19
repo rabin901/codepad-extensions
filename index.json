@@ -37,7 +37,7 @@
     {
       "id": "prettier",
       "name": "Prettier",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "type": "formatter",
       "description": "Format HTML, CSS, SCSS, Less, JavaScript, TypeScript, JSX, TSX, Vue, Handlebars, JSON, Markdown and YAML.",
       "path": "prettier",
