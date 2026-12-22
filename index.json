@@ -84,7 +84,7 @@
     {
       "id": "gemini-agent",
       "name": "Gemini CLI Agent",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "type": "agent",
       "description": "Gemini CLI as a separate agent (runs in the selected project folder).",
       "path": "gemini-agent"
