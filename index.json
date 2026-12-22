@@ -84,9 +84,9 @@
     {
       "id": "gemini-agent",
       "name": "Gemini CLI Agent",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "type": "agent",
-      "description": "Gemini CLI as a separate agent (runs in the selected project folder).",
+      "description": "Gemini CLI as a separate agent: connect with API key or Login with Google, all Gemini models selectable.",
       "path": "gemini-agent"
     }
   ]
