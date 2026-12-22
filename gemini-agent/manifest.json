@@ -1,7 +1,7 @@
 {
   "id": "gemini-agent",
   "name": "Gemini CLI Agent",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "agent",
   "description": "Adds Google's Gemini CLI as a separate agent. Connect with Base URL + Gemini API key; all Gemini models are listed automatically.",
   "install": [
