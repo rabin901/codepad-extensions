@@ -19,3 +19,9 @@ Manifest me `agent` block ho to Agent list me alag agent ban jata hai (project f
 - `name`, `subtitle`, `binary` (PATH me CLI ka naam), `run` (shell command, `{prompt}` zaroori, `{model}` optional),
   `modelFlag` (jaise `-m`), `models` (`[{"id","label"}]`), `defaultModel`.
 - `install` / `uninstall` shell commands Ubuntu ke andar chalte hain.
+- Optional `agent.api`: `baseUrl`, `modelsPath`, `authHeader`, `modelsFormat` (`google` ya `openai`), `modelFilter` (regex), `keyHint`.
+  `api` ho to agent ke liye Base URL + API key chahiye: connect nahi hone par chat ki jagah Connect screen aati hai,
+  tab khulne par saved key verify hoti hai, aur models API se fetch hokar model picker me aate hain.
+- Optional `agent.env`: run se pehle export hone wale env vars (`{apiKey}`, `{baseUrl}` placeholders).
+- Optional `agent.login`: `label`, `command` (terminal me interactive login chalta hai), `credentialsPath` (/root se relative; file banne par login complete),
+  `env` (login mode me run se pehle export), `instructions`. Connect screen par login button aata hai.
