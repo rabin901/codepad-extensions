@@ -1,6 +1,14 @@
 {
   "extensions": [
     {
+      "id": "nodejs",
+      "name": "Node.js (Latest)",
+      "version": "1.0.0",
+      "type": "cli",
+      "description": "Latest Node.js (node, npm, npx) installed from nodejs.org inside Ubuntu.",
+      "path": "nodejs"
+    },
+    {
       "id": "snippets",
       "name": "Snippets",
       "version": "1.0.0",
