@@ -1,7 +1,7 @@
 {
   "id": "gemini-agent",
   "name": "Gemini CLI Agent",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "type": "agent",
   "description": "Adds Google's Gemini CLI as a separate agent. Connect with Base URL + Gemini API key; all Gemini models are listed automatically.",
   "install": [
@@ -9,7 +9,7 @@
     "export HOME=/root\nif ! command -v rg >/dev/null 2>&1; then\n  apt-get update -y\n  apt-get install -y ripgrep || true\nfi"
   ],
   "uninstall": [
-    "export HOME=/root\nnpm uninstall -g @google/gemini-cli || true\n! command -v gemini >/dev/null 2>&1"
+    "export HOME=/root\nnpm uninstall -g @google/gemini-cli || true\nBIN=\"$(command -v gemini 2>/dev/null || true)\"\nif [ -n \"$BIN\" ]; then rm -f \"$BIN\"; rm -rf /usr/local/lib/node_modules/@google/gemini-cli; fi\n! command -v gemini >/dev/null 2>&1"
   ],
   "agent": {
     "name": "Gemini CLI",
