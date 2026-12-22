@@ -1,11 +1,12 @@
 {
   "id": "gemini-agent",
   "name": "Gemini CLI Agent",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "type": "agent",
   "description": "Adds Google's Gemini CLI as a separate agent. Connect with Base URL + Gemini API key; all Gemini models are listed automatically.",
   "install": [
-    "set -eu\nexport HOME=/root\nexport TMPDIR=/tmp\nmkdir -p \"$HOME/.npm/_cacache/tmp\" \"$TMPDIR\"\nNODE_MAJOR=0\nif command -v node >/dev/null 2>&1; then NODE_MAJOR=\"$(node -p 'process.versions.node.split(\".\")[0]')\"; fi\nif [ \"$NODE_MAJOR\" -lt 20 ]; then\n  apt-get update -y\n  apt-get install -y curl ca-certificates gnupg\n  curl -fsSL https://deb.nodesource.com/setup_20.x | bash -\n  apt-get install -y nodejs\nfi\nnode --version\nnpm config set registry https://registry.npmjs.org/\nnpm install -g @google/gemini-cli@latest --no-audit --no-fund --prefer-online\ncommand -v gemini\ngemini --version"
+    "set -eu\nexport HOME=/root\nexport TMPDIR=/tmp\nmkdir -p \"$HOME/.npm/_cacache/tmp\" \"$TMPDIR\"\nNODE_MAJOR=0\nif command -v node >/dev/null 2>&1; then NODE_MAJOR=\"$(node -p 'process.versions.node.split(\".\")[0]')\"; fi\nif [ \"$NODE_MAJOR\" -lt 20 ]; then\n  apt-get update -y\n  apt-get install -y curl ca-certificates gnupg\n  curl -fsSL https://deb.nodesource.com/setup_20.x | bash -\n  apt-get install -y nodejs\nfi\nnode --version\nnpm config set registry https://registry.npmjs.org/\nnpm install -g @google/gemini-cli@latest --no-audit --no-fund --prefer-online\ncommand -v gemini\ngemini --version",
+    "export HOME=/root\nif ! command -v rg >/dev/null 2>&1; then\n  apt-get update -y\n  apt-get install -y ripgrep || true\nfi"
   ],
   "uninstall": [
     "export HOME=/root\nnpm uninstall -g @google/gemini-cli || true\n! command -v gemini >/dev/null 2>&1"
@@ -14,7 +15,7 @@
     "name": "Gemini CLI",
     "subtitle": "Google Gemini coding agent (CLI)",
     "binary": "gemini",
-    "run": "gemini --approval-mode auto_edit {model} -p {prompt}",
+    "run": "gemini --approval-mode auto_edit {model} -p {prompt} 2>/root/.agent/gemini-last.err; rc=$?; if [ \"$rc\" -ne 0 ]; then tail -n 30 /root/.agent/gemini-last.err; fi; exit \"$rc\"",
     "modelFlag": "-m",
     "models": [
       {
@@ -34,7 +35,7 @@
         "label": "Flash Lite"
       }
     ],
-    "defaultModel": "auto",
+    "defaultModel": "flash",
     "api": {
       "baseUrl": "https://generativelanguage.googleapis.com",
       "modelsPath": "/v1beta/models",
@@ -45,14 +46,18 @@
     },
     "env": {
       "GEMINI_API_KEY": "{apiKey}",
-      "GOOGLE_GEMINI_BASE_URL": "{baseUrl}"
+      "GOOGLE_GEMINI_BASE_URL": "{baseUrl}",
+      "COLORTERM": "truecolor",
+      "NODE_OPTIONS": "--dns-result-order=ipv4first"
     },
     "login": {
       "label": "Login with Google",
       "command": "NO_BROWSER=true GOOGLE_GENAI_USE_GCA=true gemini",
       "credentialsPath": ".gemini/oauth_creds.json",
       "env": {
-        "GOOGLE_GENAI_USE_GCA": "true"
+        "GOOGLE_GENAI_USE_GCA": "true",
+        "COLORTERM": "truecolor",
+        "NODE_OPTIONS": "--dns-result-order=ipv4first"
       },
       "instructions": "Terminal me jo URL aaye use browser me kholo, Google ke page par apne account se sign in karo, phir milne wala code terminal me paste karo.",
       "preRun": "HOME=/root node -e 'const fs=require(\"fs\"),path=require(\"path\"),p=path.join(process.env.HOME||\"/root\",\".gemini\",\"settings.json\");let s={};if(fs.existsSync(p)){try{s=JSON.parse(fs.readFileSync(p,\"utf8\"))}catch(e){process.exit(0)}}s.security=s.security||{};s.security.auth=s.security.auth||{};s.security.auth.selectedType=\"oauth-personal\";fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,JSON.stringify(s,null,2))'"
