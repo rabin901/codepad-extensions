@@ -35,6 +35,14 @@
       "path": "free-agent"
     },
     {
+      "id": "opencode",
+      "name": "OpenCode (Free AI)",
+      "version": "1.0.0",
+      "type": "agent",
+      "description": "OpenCode CLI powered free AI models for CodePad Free Agent.",
+      "path": "opencode"
+    },
+    {
       "id": "prettier",
       "name": "Prettier",
       "version": "1.0.1",
@@ -64,6 +72,22 @@
         "yaml",
         "yml"
       ]
+    },
+    {
+      "id": "themes-pack",
+      "name": "Themes Pack",
+      "version": "1.0.0",
+      "type": "theme",
+      "description": "App themes (Midnight Blue, Sunrise Light) and editor themes (Nord, Rose Pine Dawn).",
+      "path": "themes-pack"
+    },
+    {
+      "id": "gemini-agent",
+      "name": "Gemini CLI Agent",
+      "version": "0.1.0",
+      "type": "agent",
+      "description": "Gemini CLI as a separate agent (runs in the selected project folder).",
+      "path": "gemini-agent"
     }
   ]
 }
