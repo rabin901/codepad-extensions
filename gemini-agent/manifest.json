@@ -1,0 +1,31 @@
+{
+  "id": "gemini-agent",
+  "name": "Gemini CLI Agent",
+  "version": "0.1.0",
+  "type": "agent",
+  "description": "Adds Google's Gemini CLI as a separate agent in the Agent list (runs inside the selected project folder). Needs a GEMINI_API_KEY or Google login.",
+  "install": [
+    "set -eu\nexport HOME=/root\nexport TMPDIR=/tmp\nmkdir -p \"$HOME/.npm/_cacache/tmp\" \"$TMPDIR\"\nNODE_MAJOR=0\nif command -v node >/dev/null 2>&1; then NODE_MAJOR=\"$(node -p 'process.versions.node.split(\".\")[0]')\"; fi\nif [ \"$NODE_MAJOR\" -lt 20 ]; then\n  apt-get update -y\n  apt-get install -y curl ca-certificates gnupg\n  curl -fsSL https://deb.nodesource.com/setup_20.x | bash -\n  apt-get install -y nodejs\nfi\nnode --version\nnpm config set registry https://registry.npmjs.org/\nnpm install -g @google/gemini-cli@latest --no-audit --no-fund --prefer-online\ncommand -v gemini\ngemini --version"
+  ],
+  "uninstall": [
+    "export HOME=/root\nnpm uninstall -g @google/gemini-cli || true\n! command -v gemini >/dev/null 2>&1"
+  ],
+  "agent": {
+    "name": "Gemini CLI",
+    "subtitle": "Google Gemini coding agent (CLI)",
+    "binary": "gemini",
+    "run": "gemini --approval-mode auto_edit {model} -p {prompt}",
+    "modelFlag": "-m",
+    "models": [
+      { "id": "auto", "label": "Auto" },
+      { "id": "pro", "label": "Pro" },
+      { "id": "flash", "label": "Flash" },
+      { "id": "flash-lite", "label": "Flash Lite" }
+    ],
+    "defaultModel": "auto"
+  },
+  "connect": {
+    "command": "gemini",
+    "instructions": "Set GEMINI_API_KEY in the Agent Terminal (export GEMINI_API_KEY=...) or run `gemini` once to sign in. Then pick Gemini CLI in the Agent list."
+  }
+}
