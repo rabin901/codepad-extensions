@@ -1,7 +1,7 @@
 {
   "id": "gemini-agent",
   "name": "Gemini CLI Agent",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "type": "agent",
   "description": "Adds Google's Gemini CLI as a separate agent. Connect with Base URL + Gemini API key; all Gemini models are listed automatically.",
   "install": [
@@ -54,8 +54,10 @@
       "env": {
         "GOOGLE_GENAI_USE_GCA": "true"
       },
-      "instructions": "Terminal me jo URL aaye use browser me kholo, Google ke page par apne account se sign in karo, phir milne wala code terminal me paste karo."
-    }
+      "instructions": "Terminal me jo URL aaye use browser me kholo, Google ke page par apne account se sign in karo, phir milne wala code terminal me paste karo.",
+      "preRun": "HOME=/root node -e 'const fs=require(\"fs\"),path=require(\"path\"),p=path.join(process.env.HOME||\"/root\",\".gemini\",\"settings.json\");let s={};if(fs.existsSync(p)){try{s=JSON.parse(fs.readFileSync(p,\"utf8\"))}catch(e){process.exit(0)}}s.security=s.security||{};s.security.auth=s.security.auth||{};s.security.auth.selectedType=\"oauth-personal\";fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,JSON.stringify(s,null,2))'"
+    },
+    "preRun": "HOME=/root node -e 'const fs=require(\"fs\"),path=require(\"path\"),p=path.join(process.env.HOME||\"/root\",\".gemini\",\"settings.json\");let s={};if(fs.existsSync(p)){try{s=JSON.parse(fs.readFileSync(p,\"utf8\"))}catch(e){process.exit(0)}}s.security=s.security||{};s.security.auth=s.security.auth||{};s.security.auth.selectedType=\"gemini-api-key\";fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,JSON.stringify(s,null,2))'"
   },
   "connect": {
     "command": "gemini",
