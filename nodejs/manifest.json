@@ -1,0 +1,17 @@
+{
+  "id": "nodejs",
+  "name": "Node.js (Latest)",
+  "version": "1.0.0",
+  "type": "cli",
+  "description": "Installs the latest Node.js release (node, npm, npx, corepack) from nodejs.org into /usr/local inside CodePad Ubuntu. Checksum verified. Reinstall to update.",
+  "install": [
+    "set -eu\nexport HOME=/root\nARCH=\"$(uname -m)\"\ncase \"$ARCH\" in\n  aarch64|arm64) NA=arm64 ;;\n  x86_64|amd64) NA=x64 ;;\n  armv7l|armv8l) NA=armv7l ;;\n  *) echo \"Unsupported CPU architecture: $ARCH\"; exit 1 ;;\nesac\nif ! command -v curl >/dev/null 2>&1 || ! command -v xz >/dev/null 2>&1; then\n  apt-get update -y\n  apt-get install -y curl ca-certificates xz-utils\nfi\nBASE=https://nodejs.org/dist/latest\ncd /tmp\nrm -f node-shasums.txt\ncurl -fsSL \"$BASE/SHASUMS256.txt\" -o node-shasums.txt\nFILE=\"$(grep \"linux-$NA.tar.xz\" node-shasums.txt | awk '{print $2}' | head -n 1)\"\n[ -n \"$FILE\" ] || { echo \"No Node.js build found for linux-$NA\"; exit 1; }\necho \"Downloading $FILE\"\ncurl -fSL \"$BASE/$FILE\" -o \"$FILE\"\ngrep \" $FILE\\$\" node-shasums.txt | sha256sum -c -\nrm -rf /usr/local/lib/nodejs\nmkdir -p /usr/local/lib/nodejs /usr/local/bin\ntar -xJf \"$FILE\" -C /usr/local/lib/nodejs --strip-components=1\nfor b in node npm npx corepack; do\n  [ -e \"/usr/local/lib/nodejs/bin/$b\" ] && ln -sf \"/usr/local/lib/nodejs/bin/$b\" \"/usr/local/bin/$b\"\ndone\nrm -f \"$FILE\" node-shasums.txt\n# npm -g packages /usr/local/bin me aayein (PATH me rahein)\n/usr/local/bin/npm config set prefix /usr/local\necho \"node $(/usr/local/bin/node --version), npm $(/usr/local/bin/npm --version)\""
+  ],
+  "uninstall": [
+    "export HOME=/root\nfor b in node npm npx corepack; do\n  L=\"/usr/local/bin/$b\"\n  if [ -L \"$L\" ] && readlink \"$L\" | grep -q '^/usr/local/lib/nodejs/'; then rm -f \"$L\"; fi\ndone\nrm -rf /usr/local/lib/nodejs\n[ -f /root/.npmrc ] && sed -i '\\#^prefix=/usr/local$#d' /root/.npmrc || true\n[ ! -e /usr/local/lib/nodejs ]"
+  ],
+  "connect": {
+    "command": "node",
+    "instructions": "Run `node --version` and `npm --version` in the terminal to check. Install this before agent extensions that need Node 20+ (Gemini CLI, OpenCode)."
+  }
+}
