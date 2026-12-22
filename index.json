@@ -84,7 +84,7 @@
     {
       "id": "gemini-agent",
       "name": "Gemini CLI Agent",
-      "version": "0.3.2",
+      "version": "0.3.3",
       "type": "agent",
       "description": "Gemini CLI as a separate agent: connect with API key or Login with Google, all Gemini models selectable.",
       "path": "gemini-agent"
