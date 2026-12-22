@@ -1,0 +1,22 @@
+{
+  "id": "opencode",
+  "name": "OpenCode (Free AI)",
+  "version": "1.0.0",
+  "type": "agent",
+  "description": "Installs the official OpenCode CLI inside CodePad Ubuntu/PRoot and adds OpenCode free models to the Free Agent model list.",
+  "install": [
+    "set -eu\nexport HOME=/root\nexport TMPDIR=/tmp\nmkdir -p \"$HOME/.npm/_cacache/tmp\" \"$TMPDIR\"\nif ! command -v node >/dev/null 2>&1 || ! command -v npm >/dev/null 2>&1; then\n  apt-get update -y\n  apt-get install -y nodejs npm ca-certificates\nfi\nnode --version\nnpm --version\nnpm config set registry https://registry.npmjs.org/\nnpm config set fetch-retries 5\nnpm config set fetch-timeout 180000\n# Retry once after cleaning npm's temporary cache if npm still fails.\nif ! npm install -g opencode-ai@latest --no-audit --no-fund --prefer-online; then\n  rm -rf \"$HOME/.npm/_cacache/tmp\"\n  mkdir -p \"$HOME/.npm/_cacache/tmp\"\n  npm cache clean --force || true\n  npm install -g opencode-ai@latest --no-audit --no-fund --prefer-online\nfi\ncommand -v opencode\nopencode --version"
+  ],
+  "uninstall": [
+    "export HOME=/root\nnpm uninstall -g opencode-ai || true\n! command -v opencode >/dev/null 2>&1"
+  ],
+  "connect": {
+    "command": "opencode",
+    "instructions": "OpenCode free models work without sign-in. To add your own provider, run `opencode auth login` in the Agent Terminal. Then pick an OpenCode model in the Free Agent model list."
+  },
+  "chat": {
+    "command": "opencode run",
+    "workingDirectory": "selectedProject",
+    "transport": "terminal-command"
+  }
+}
