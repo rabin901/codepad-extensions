@@ -1,0 +1,69 @@
+{
+  "id": "themes-pack",
+  "name": "Themes Pack",
+  "version": "1.0.0",
+  "type": "theme",
+  "description": "App themes (Midnight Blue, Sunrise Light) and editor themes (Nord, Rose Pine Dawn).",
+  "themes": [
+    {
+      "id": "midnight-blue",
+      "name": "Midnight Blue",
+      "scope": "app",
+      "dark": true,
+      "colors": {
+        "background": "#0B1020", "surface": "#111830", "surfaceVariant": "#19223F",
+        "primary": "#7AA2FF", "onPrimary": "#0B1020",
+        "primaryContainer": "#22305F", "onPrimaryContainer": "#DCE6FF",
+        "secondaryContainer": "#1D2A52", "onSecondaryContainer": "#DCE6FF",
+        "text": "#E6ECFF", "textSecondary": "#93A0C8", "divider": "#263055",
+        "tabStrip": "#0E1428", "activeTab": "#1B2547", "activeTabIndicator": "#7AA2FF",
+        "activeLine": "#141C38", "lineNumber": "#6B79A6",
+        "rail": "#0E1428", "railActivePill": "#2A3766", "accessoryBar": "#0F1630",
+        "dirtyDot": "#FFC857", "error": "#FF7A8A"
+      }
+    },
+    {
+      "id": "sunrise-light",
+      "name": "Sunrise Light",
+      "scope": "app",
+      "dark": false,
+      "colors": {
+        "background": "#FFF9F2", "surface": "#FFFFFF", "surfaceVariant": "#FBEFE2",
+        "primary": "#D9480F", "onPrimary": "#FFFFFF",
+        "primaryContainer": "#FFE0CC", "onPrimaryContainer": "#5C1F04",
+        "secondaryContainer": "#FCE7D3", "onSecondaryContainer": "#4A2A12",
+        "text": "#2B1B10", "textSecondary": "#7A5C48", "divider": "#F0DCC8",
+        "tabStrip": "#FDF1E4", "activeTab": "#F6DFC8", "activeTabIndicator": "#D9480F",
+        "activeLine": "#FFF0DE", "lineNumber": "#B08968",
+        "rail": "#F3DEC8", "railActivePill": "#E8C4A0", "accessoryBar": "#FDF3E7",
+        "dirtyDot": "#E8A200", "error": "#D6336C"
+      }
+    },
+    {
+      "id": "nord",
+      "name": "Nord",
+      "scope": "editor",
+      "dark": true,
+      "colors": {
+        "background": "#2E3440", "foreground": "#D8DEE9", "gutter": "#2E3440", "gutterText": "#616E88",
+        "cursor": "#D8DEE9", "selection": "#434C5E", "activeLine": "#3B4252",
+        "keyword": "#81A1C1", "string": "#A3BE8C", "comment": "#616E88", "number": "#B48EAD",
+        "function": "#88C0D0", "tag": "#81A1C1", "attribute": "#8FBCBB", "type": "#8FBCBB",
+        "operator": "#81A1C1", "constant": "#B48EAD"
+      }
+    },
+    {
+      "id": "rose-pine-dawn",
+      "name": "Rose Pine Dawn",
+      "scope": "editor",
+      "dark": false,
+      "colors": {
+        "background": "#FAF4ED", "foreground": "#575279", "gutter": "#FAF4ED", "gutterText": "#9893A5",
+        "cursor": "#575279", "selection": "#DFDAD9", "activeLine": "#F2E9E1",
+        "keyword": "#286983", "string": "#EA9D34", "comment": "#9893A5", "number": "#D7827E",
+        "function": "#56949F", "tag": "#286983", "attribute": "#907AA9", "type": "#56949F",
+        "operator": "#797593", "constant": "#B4637A"
+      }
+    }
+  ]
+}
