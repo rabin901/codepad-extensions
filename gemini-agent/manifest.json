@@ -1,7 +1,7 @@
 {
   "id": "gemini-agent",
   "name": "Gemini CLI Agent",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "agent",
   "description": "Adds Google's Gemini CLI as a separate agent. Connect with Base URL + Gemini API key; all Gemini models are listed automatically.",
   "install": [
@@ -46,10 +46,19 @@
     "env": {
       "GEMINI_API_KEY": "{apiKey}",
       "GOOGLE_GEMINI_BASE_URL": "{baseUrl}"
+    },
+    "login": {
+      "label": "Login with Google",
+      "command": "NO_BROWSER=true GOOGLE_GENAI_USE_GCA=true gemini",
+      "credentialsPath": ".gemini/oauth_creds.json",
+      "env": {
+        "GOOGLE_GENAI_USE_GCA": "true"
+      },
+      "instructions": "Terminal me jo URL aaye use browser me kholo, Google ke page par apne account se sign in karo, phir milne wala code terminal me paste karo."
     }
   },
   "connect": {
     "command": "gemini",
-    "instructions": "Open the Gemini CLI agent in CodePad, tap Connect and enter your Gemini API key (Base URL is pre-filled). All Gemini models are fetched from the API."
+    "instructions": "Open the Gemini CLI agent in CodePad and either connect with your Gemini API key (Base URL is pre-filled) or tap Login with Google and finish the sign-in in the terminal."
   }
 }
